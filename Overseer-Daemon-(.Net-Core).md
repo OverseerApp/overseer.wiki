@@ -1,5 +1,3 @@
-# Overseer Daemon (.Net Core)
-
 The Overseer Daemon is the host application for the Overseer web application. 
 
 ### Introduction 
