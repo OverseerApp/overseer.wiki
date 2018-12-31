@@ -1,5 +1,3 @@
-# Overseer Daemon (Mono)
-
 The Overseer Daemon is the web server application for the Overseer web application. 
 
 ### Introduction 
