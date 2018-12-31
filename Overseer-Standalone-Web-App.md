@@ -1,5 +1,3 @@
-# Overseer Standalone Web App
-
 ### Introduction 
 
 The Overseer Standalone Web App is a JavaScript application that works in the browser without needing a remote backend. It is the easiest way to get started with Overseer and recommended for users that are not comfortable configuring services or running executables on their system. 
