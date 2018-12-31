@@ -44,7 +44,7 @@ The automated installation outline above performs the steps outlined below. Howe
 
 1.  Extract the archive 
 
-    `unzip overseer.zip`
+    `unzip overseer-linux-armv6.zip`
 
 1.  Open nano to create the service file
 
