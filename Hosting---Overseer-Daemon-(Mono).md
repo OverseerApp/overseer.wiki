@@ -4,7 +4,7 @@ The Overseer Daemon is the web server application for the Overseer web applicati
 
 ### Introduction 
 
-Setting up the Overseer Daemon requires some manual configuration no matter the selected platform, and is considered an advanced use case. If you are not comfortable performing these actions it's recommended that you use one of the stand alone applications.
+Setting up the Overseer Daemon requires some manual configuration no matter the selected platform, and is considered an advanced use case. If you are not comfortable performing these actions it's recommended that you use the stand alone web application.
 
 The Overseer web application is only accessible by the host device by default. To make the application accessible to other devices on the network a reverse proxy must be configured. 
 
