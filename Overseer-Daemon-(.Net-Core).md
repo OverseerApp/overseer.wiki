@@ -14,7 +14,7 @@ See the **"Reverse Proxy Setup"** section below for more information.
 
 ### Hosting On ARM Based Computers Running Linux
 
-The contents of the overseer.zip archive should work on any single-board computer with an ARMv7, or better, processor running a Debian based Linux distro. This includes some devices from Raspberry Pi, Orange Pi, Beagle Bone, etc.
+The contents of the overseer zip archive should work on any single-board computer with an ARMv7, or better, processor running a Debian based Linux distro. This includes some devices from Raspberry Pi, Orange Pi, Beagle Bone, etc.
 
 #### Automated Installation
 
@@ -46,7 +46,7 @@ The automated installation outline above performs the steps outlined below. Howe
 
 1.  Extract the archive 
 
-    `unzip overseer.zip`
+    `unzip overseer-linux-armv7.zip`
 
 1.  Change the permission of the executable
 
