@@ -10,7 +10,7 @@ The Overseer Standalone Web App is a JavaScript application that works in the br
 
 **2. Client Certificates**
 
-   All request are made from the client so supporting client certificate is not needed. As long as the browser is configured to access the site the Overseer Client should be able to access it as well. 
+   All request are made from through the browser so supporting client certificate is not needed. As long as the browser is configured to access the site the Overseer Client should be able to access it as well. 
 
 ### Hosting
 
