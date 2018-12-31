@@ -2,11 +2,11 @@
 
 The Overseer Standalone Web App is a JavaScript application that works in the browser without needing a remote backend. It is the easiest way to get started with Overseer and recommended for users that are not comfortable configuring services or running executables on their system. 
 
-### Differences from hosted version
+### Differences from server daemon version.
 
 **1. Data Storage**
 
-   The configuration data is persisted in the browsers local and indexedDb storage systems. This means that each browser that the app is accessed from requires its own configuration. While currently not supported there are plans to support exporting and importing data to ease configuration.
+   The configuration data is persisted in the browsers local and indexedDb storage systems. This means that each browser that the app is accessed from requires its own configuration. While currently not supported, there are plans to support exporting and importing data to ease configuration.
 
 **2. Client Certificates**
 
