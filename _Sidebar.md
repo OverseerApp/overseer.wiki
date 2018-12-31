@@ -6,3 +6,4 @@
    - [[Overseer Standalone Web App]]
 3. **Advanced Configuration**
    - [[Client Certificates]]
+4. [[Updating]]
