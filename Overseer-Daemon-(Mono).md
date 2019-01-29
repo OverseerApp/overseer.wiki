@@ -115,7 +115,7 @@ Two basic examples are provided below one using [NGINX](https://www.nginx.com/),
 
 1.  Install NGINX
 
-    `sudo apt-get nginx`   
+    `sudo apt-get install nginx`   
 
 1.  Open the configuration file
     
