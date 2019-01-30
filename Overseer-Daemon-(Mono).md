@@ -135,7 +135,6 @@ Two basic examples are provided below one using [NGINX](https://www.nginx.com/),
             proxy_set_header        Connection keep-alive;
             proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
             proxy_set_header        X-Forwarded-Proto $scheme;
-            proxy_set_header        Host $host;
         }
     }
     ````
@@ -166,6 +165,7 @@ In cases where port 80 is not available the configuration can be changed to list
             use_backend overseer
 
     backend overseer
+            http-request set-header Host "localhost"
             server overseer1 localhost:9000
 
     ````
