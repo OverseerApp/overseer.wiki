@@ -32,9 +32,15 @@ The automated installation outline above performs the steps outlined below. Howe
     
     `sudo apt-get update`
 
-1.  Install the required prerequisites.
+1.  Install the required prerequisites by executing each of the following line
 
-    `sudo apt-get install mono`
+    ```
+    sudo apt install apt-transport-https dirmngr
+    sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF
+    echo "deb https://download.mono-project.com/repo/debian stable-raspbianstretch main" | sudo tee /etc/apt/sources.list.d/mono-official-stable.list
+    sudo apt update
+    sudo apt-get install mono-complete
+    ```
 
 1.  Download the archive for the latest version 
 
