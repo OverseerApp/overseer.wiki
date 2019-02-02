@@ -20,7 +20,7 @@ A script has been created to simplify the initial install. This will install to 
 
 1. Download
 
-    `wget https://github.com/michaelfdeberry/overseer/releases/download/1.0.0/overseer-linux-armv7.sh`
+    `wget https://github.com/michaelfdeberry/overseer/releases/download/1.0.1/overseer-linux-armv7.sh`
 
 1. Execute
 
@@ -40,7 +40,7 @@ The automated installation outline above performs the steps outlined below. Howe
 
 1.  Download the archive for the latest version 
 
-    `wget https://github.com/michaelfdeberry/overseer/releases/download/1.0.0/overseer-linux-armv7.zip`
+    `wget https://github.com/michaelfdeberry/overseer/releases/download/1.0.1/overseer-linux-armv7.zip`
 
 1.  Extract the archive 
 
