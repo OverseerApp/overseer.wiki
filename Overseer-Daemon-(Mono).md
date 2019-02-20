@@ -157,7 +157,7 @@ In cases where port 80 is not available the configuration can be changed to list
 
 1.  Install HAProxy
 
-    `sudo apt-get haproxy`   
+    `sudo apt-get install haproxy`   
 
 1.  Open the configuration file
     
