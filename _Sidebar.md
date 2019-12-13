@@ -6,5 +6,6 @@
    - [[Overseer Daemon (Mono)]]
 3. **Advanced Configuration**
    - [[Client Certificates]]
+   - [[SSL TLS with nginx]]
 4. [[Updating]]
 5. [[Development]]
