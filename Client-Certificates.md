@@ -1,8 +1,8 @@
-**NOTE: This only applies to the Overseer Daemon Installations**
+**NOTE: This only applies to the Overseer Server Installations**
 
 This document details how to use Overseer when securing your Octopi instance using Client Authentication as outlined in the [Restrict Access to OctoPi Utilizing SSL Client Certificates](https://discourse.octoprint.org/t/restrict-access-to-octopi-utilizing-ssl-client-certificates/3681) guide.
 
-In the machine configuration in Overseer click the "Show Advanced Settings" button and type in the subject name of the client certificate. For this to work the client certificate will have to be installed at the OS level. 
+In the machine configuration in Overseer type in the subject name of the client certificate in the client certificate input. For this to work the client certificate will have to be installed at the OS level. 
 
 Overseer expects the certificate to be located in the "Personal" store for the "Current User".
 
