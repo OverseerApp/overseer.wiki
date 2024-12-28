@@ -1,106 +1,30 @@
-The Overseer Daemon is the host application for the Overseer web application. 
+The Overseer Server provides a hosted solution that provides a frontend and a backend. This allows accounts and configuration to be accessible across your network. 
 
 ### Introduction 
 
-Setting up the Overseer Daemon requires some manual configuration no matter the selected platform, and is considered an advanced use case. If you are not comfortable performing these actions it's recommended that you use the stand alone web application.
+The Overseer Server is only accessible by the host device by default. To make the application accessible to other devices on the network a reverse proxy must be configured. See the **"Reverse Proxy Setup"** section below for more information.
 
-The Overseer web application is only accessible by the host device by default. To make the application accessible to other devices on the network a reverse proxy must be configured. 
+**WARNING:** It is strongly recommended that you do not make the Overseer Server accessible outside of your local network. 
 
-See the **"Reverse Proxy Setup"** section below for more information.
+### Automated Installation
 
-**WARNING:** It is strongly recommended that you do not make the Overseer web application accessible outside of your local network. 
+The automated installation can potentially be used with any Linux distribution, but should be functional on single board computers such as the Raspberry Pi as long as it supports .Net 8.0.
 
-### Hosting On ARM Based Computers Running Linux
-
-The contents of the overseer zip archive should work on any single-board computer with an ARMv7, or better, processor running a Debian based Linux distro. This includes some devices from Raspberry Pi, Orange Pi, Beagle Bone, etc.
-
-#### Automated Installation
-
-A script has been created to simplify the initial install. This will install to into a directory named overseer relative to the current directory.
+The install script will, download the specified version, install the required dependencies, configure a systemd service, and optionally install and configure nginx as a reverse proxy. The only provides the most basic setup, you will likely need to make additional changes if you require any additional features. 
 
 1. Download
 
-    `wget https://github.com/michaelfdeberry/overseer/releases/download/1.0.1/overseer-linux-armv7.sh`
+    `wget https://github.com/michaelfdeberry/overseer/releases/download/2.0.0-alpha.1/install.sh`
 
 1. Execute
 
-    `chmod 744 ./overseer-linux-armv7.sh && sudo ./overseer-linux-armv7.sh`
+    `chmod 744 ./install.sh && sudo ./install.sh`
 
-#### Manual Installation
-
-The automated installation outline above performs the steps outlined below. However, step by step instructions are provided in case some adjustment is need for your specific configuration.
-
-1.  Ensure the system is up-to-date.
-    
-    `sudo apt-get update`
-
-1.  Install the required prerequisites.
-
-    `sudo apt-get install curl libunwind8 gettext apt-transport-https`
-
-1.  Download the archive for the latest version 
-
-    `wget https://github.com/michaelfdeberry/overseer/releases/download/1.0.1/overseer-linux-armv7.zip`
-
-1.  Extract the archive 
-
-    `unzip overseer-linux-armv7.zip`
-
-1.  Change the permission of the executable
-
-    `chmod 744 ./overseer/Overseer.Daemon`
-
-1.  Open nano to create the service file
-
-    `sudo nano /lib/systemd/system/overseer.service`
-
-    Paste the following into the nano editor
-
-    ````
-    [Unit] 
-    Description=Overseer Daemon 
-
-    [Service] 
-    Restart=on-failure
-    WorkingDirectory=/home/pi/overseer
-    ExecStart=/home/pi/overseer/Overseer.Daemon
-    ExecReload=/bin/kill -HUP $MAINPID 
-    KillSignal=SIGINT 
-
-    [Install] 
-    WantedBy=multi-user.target
-
-    ````
-
-    Hit ctrl+x to save the changes, press y when prompted to create the file.
-
-1.  Enable the service
-
-    `sudo systemctl enable overseer`
-
-1.  Start the service
-
-    `sudo service overseer start`
-
-### Hosting On Octopi 
-
-It is possible to host Overseer on an Octopi instance alongside Octoprint. However, this is only recommended for higher end multi-core devices such as the Raspberry Pi 3 family of devices. 
-
-To install Overseer on Octopi instance follow the instructions in **"Hosing On ARM Based Computers Running Linux"** section above.
-
-The instructions below for configuring HAProxy for use with Overseer can followed with a few caveats.
-
-1. Skip step 1 as HAProxy will already be installed.
-
-2. The ports in the examples below will be in use on Octopi. The recommend port for this use case is 9001, making Overseer available at `http://<OCTOPI_IP_ADDRESS>:9001/`
+If your initial install is done with this install script it could also be used for applying updates following the same steps. 
 
 ### Hosting On Other Platforms
 
-The recommended way to add Overseer Daemon to your network is hosting it on a Raspberry Pi or similar device. However, it can run on any platform that supports .Net Core. 
-
-The multi-platform build is available in the overseer.xplat.zip archive in the release section. It requires .Net Core version 2.1 or higher to be installed on the system.
-
-Once extracted launch the Overseer Daemon from a command line using the command:
+The recommended way to add Overseer Daemon to your network is hosting it on a Raspberry Pi or similar device. However, it can run on any platform that supports .Net 8.0. If the .Net 8.0 runtime is installed Overseer can be started with the command: 
 
 `dotnet Overseer.Daemon.dll`
 
@@ -112,7 +36,19 @@ Please refer to the following documentation to learn how to install .Net Core fo
 [MacOS](https://docs.microsoft.com/en-us/dotnet/core/macos-prerequisites?tabs=netcore2x) - 
 [Windows](https://docs.microsoft.com/en-us/dotnet/core/windows-prerequisites?tabs=netcore21)
 
-As mentioned, this will only be accessible to the local device. Please refer to the ["Hosting and Deployment"](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/?view=aspnetcore-2.1&tabs=aspnetcore2x) documentation to find the hosting solution that best fits your specific needs.
+As mentioned, this will only be accessible to the local device.
+
+### Hosting On Octopi 
+
+It is possible to host Overseer on an Octopi instance alongside Octoprint. However, this is only recommended for higher end multi-core devices such as the Raspberry Pi 3 and above family of devices. 
+
+To install Overseer on Octopi instance you could follow the "Automated Installation" instructions from above.
+
+The instructions below for configuring HAProxy for use with Overseer can followed with a few caveats.
+
+1. Skip step 1 as HAProxy will already be installed.
+
+2. The ports in the examples below will be in use on Octopi. The recommend port for this use case is 9001, making Overseer available at `http://<OCTOPI_IP_ADDRESS>:9001/`
 
 ### Reverse Proxy Setup
 
