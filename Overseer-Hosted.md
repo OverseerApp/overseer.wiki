@@ -14,7 +14,7 @@ The install script will, download the specified version, install the required de
 
 1. Download
 
-    `wget https://github.com/michaelfdeberry/overseer/releases/download/2.0.0-alpha.1/install.sh`
+    `wget -O https://github.com/michaelfdeberry/overseer/releases/download/2.0.0-alpha.2/install.sh`
 
 1. Execute
 
