@@ -14,11 +14,11 @@ The install script will, download the specified version, install the required de
 
 1. Download
 
-    `curl -O https://github.com/michaelfdeberry/overseer/releases/download/2.0.0-alpha.2/install.sh`
+    `wget https://github.com/michaelfdeberry/overseer/releases/download/2.0.0-alpha.3/overseer-installer-2.0.0-alpha.3.sh`
 
 1. Execute
 
-    `chmod 744 ./install.sh && sudo ./install.sh`
+    `chmod 744 ./overseer-installer-2.0.0-alpha.3.sh && sudo ./overseer-installer-2.0.0-alpha.3.sh`
 
 If your initial install is done with this install script it could also be used for applying updates following the same steps. 
 
